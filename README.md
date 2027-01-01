@@ -4,6 +4,21 @@ A personal journal with a REST API and a small web page. Each user has private e
 
 Built with Java 25, Spring Boot 4, Spring Security and MongoDB.
 
+| Write an entry | Find it again |
+| --- | --- |
+| ![The form for a new entry, with a title, text and tags filled in](docs/screenshots/write.png) | ![Three saved entries with their tags, below a search box](docs/screenshots/entries.png) |
+
+This is the same entry in the database. The title and text are encrypted; the tags and date are not, so the database can filter on them.
+
+```js
+{
+  title: 'enc:v1:eXgew2P85HffAujJoSbGbNi4…',
+  content: 'enc:v1:+kkucaPe0wSF9qsoUWxHIdsg…',
+  tags: ['travel', 'monsoon'],
+  date: ISODate('2027-01-01T12:06:25.313Z')
+}
+```
+
 ## Features
 
 - **Accounts:** sign-up, login with JWT access tokens, refresh tokens, logout on all devices.
