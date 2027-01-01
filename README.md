@@ -12,10 +12,10 @@ This is the same entry in the database. The title and text are encrypted; the ta
 
 ```js
 {
-  title: 'enc:v1:eXgew2P85HffAujJoSbGbNi4…',
-  content: 'enc:v1:+kkucaPe0wSF9qsoUWxHIdsg…',
+  title: 'enc:v1:6/vi2eQ5SXJoGRM5ui8oU5Nz…',
+  content: 'enc:v1:pOfdQWvtNi2FjyrqCwgUn8Bg…',
   tags: ['travel', 'monsoon'],
-  date: ISODate('2027-01-01T12:06:25.313Z')
+  date: ISODate('2027-01-01T12:22:10.267Z')
 }
 ```
 
@@ -105,10 +105,10 @@ Send the access token on every non-public request as `Authorization: Bearer <tok
 |---|---|
 | `q` | Keyword in the title or content, case-insensitive |
 | `tag` | Exact tag, case-insensitive |
-| `from`, `to` | Dates such as `2026-01-31`, inclusive |
+| `from`, `to` | Dates such as `2026-01-31`, inclusive, in the server's time zone (UTC in Docker) |
 | `page`, `size` | Page number from 0, and page size (default 20, at most 100) |
 
-It returns `{ "content": [...], "page", "size", "totalElements", "totalPages" }`.
+It returns `{ "content": [...], "page", "size", "totalElements", "totalPages" }`. Each entry's `date` is in UTC, such as `2026-01-31T09:30:00Z`.
 
 Errors come back as JSON with `title`, `status` and `detail`; validation errors add an `errors` object with one message per field.
 

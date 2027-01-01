@@ -10,6 +10,7 @@ import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.http.HttpHeaders;
 import org.springframework.test.web.servlet.MvcResult;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 import static org.hamcrest.Matchers.contains;
@@ -66,6 +67,18 @@ class JournalApiTest extends IntegrationTestBase {
         mockMvc.perform(delete("/journal/id/" + id).header(AUTH, alice)).andExpect(status().isNoContent());
         mockMvc.perform(get("/journal/id/" + id).header(AUTH, alice)).andExpect(status().isNotFound());
         mockMvc.perform(delete("/journal/id/" + id).header(AUTH, alice)).andExpect(status().isNotFound());
+    }
+
+    // Without the zone, a browser reads the server's time as its own and shows the wrong hour.
+    @Test
+    void datesAreSentInUtcWithTheirZone() throws Exception {
+        String alice = signUpAndLogin("alice");
+        Instant before = Instant.now().minusSeconds(1);
+        String id = createEntry(alice, "{\"title\":\"now\"}");
+
+        MvcResult result = mockMvc.perform(get("/journal/id/" + id).header(AUTH, alice)).andReturn();
+        Instant date = Instant.parse(read(result, "$.date"));
+        assertTrue(date.isAfter(before) && date.isBefore(Instant.now().plusSeconds(1)), "date was " + date);
     }
 
     @Test

@@ -2,7 +2,7 @@ package net.engineeringdigest.journalApp.dto;
 
 import lombok.Value;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 
 // What the API returns for a journal entry: decrypted, with the id as a plain string.
@@ -12,5 +12,5 @@ public class JournalEntryResponse {
     String title;
     String content;
     List<String> tags;
-    LocalDateTime date;
+    Instant date;
 }
