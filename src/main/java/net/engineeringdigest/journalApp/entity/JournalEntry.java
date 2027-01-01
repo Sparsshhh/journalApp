@@ -7,7 +7,7 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -32,5 +32,5 @@ public class JournalEntry {
     /** Stored in plain text so entries can be filtered by tag in the database. */
     private List<String> tags = new ArrayList<>();
 
-    private LocalDateTime date;
+    private Instant date;
 }

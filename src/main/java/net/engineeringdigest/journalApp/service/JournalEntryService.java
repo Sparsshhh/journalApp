@@ -14,8 +14,8 @@ import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -44,7 +44,7 @@ public class JournalEntryService {
         entry.setTitle(encryptionService.encrypt(user.getId(), request.getTitle()));
         entry.setContent(encryptionService.encrypt(user.getId(), request.getContent()));
         entry.setTags(normalizeTags(request.getTags()));
-        entry.setDate(LocalDateTime.now());
+        entry.setDate(Instant.now());
         return toResponse(journalEntryRepository.save(entry));
     }
 

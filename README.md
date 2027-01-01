@@ -4,6 +4,21 @@ A personal journal with a REST API and a small web page. Each user has private e
 
 Built with Java 25, Spring Boot 4, Spring Security and MongoDB.
 
+| Write an entry | Find it again |
+| --- | --- |
+| ![The form for a new entry, with a title, text and tags filled in](docs/screenshots/write.png) | ![Three saved entries with their tags, below a search box](docs/screenshots/entries.png) |
+
+This is the same entry in the database. The title and text are encrypted; the tags and date are not, so the database can filter on them.
+
+```js
+{
+  title: 'enc:v1:6/vi2eQ5SXJoGRM5ui8oU5Nz…',
+  content: 'enc:v1:pOfdQWvtNi2FjyrqCwgUn8Bg…',
+  tags: ['travel', 'monsoon'],
+  date: ISODate('2027-01-01T12:22:10.267Z')
+}
+```
+
 ## Features
 
 - **Accounts:** sign-up, login with JWT access tokens, refresh tokens, logout on all devices.
@@ -90,10 +105,10 @@ Send the access token on every non-public request as `Authorization: Bearer <tok
 |---|---|
 | `q` | Keyword in the title or content, case-insensitive |
 | `tag` | Exact tag, case-insensitive |
-| `from`, `to` | Dates such as `2026-01-31`, inclusive |
+| `from`, `to` | Dates such as `2026-01-31`, inclusive, in the server's time zone (UTC in Docker) |
 | `page`, `size` | Page number from 0, and page size (default 20, at most 100) |
 
-It returns `{ "content": [...], "page", "size", "totalElements", "totalPages" }`.
+It returns `{ "content": [...], "page", "size", "totalElements", "totalPages" }`. Each entry's `date` is in UTC, such as `2026-01-31T09:30:00Z`.
 
 Errors come back as JSON with `title`, `status` and `detail`; validation errors add an `errors` object with one message per field.
 
