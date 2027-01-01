@@ -20,6 +20,9 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @EnableWebSecurity
 public class SecurityConfig {
 
+    // S4502: CSRF protection guards cookie logins. This API only accepts a token in the Authorization header,
+    // which a browser never adds by itself.
+    @SuppressWarnings("java:S4502")
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http, JwtFilter jwtFilter,
                                                    RateLimitFilter rateLimitFilter) throws Exception {
